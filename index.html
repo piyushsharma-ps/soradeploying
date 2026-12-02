@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sora Auto — Minimal Car Sales &amp; Rentals</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#" class="brand" aria-label="Sora Auto Home">
+        <span class="brand-mark"></span>
+        <span class="brand-name">Sora Auto</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#fleet">Fleet</a>
+        <a href="#motion">Showcase</a>
+        <a href="#process">Process</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="mode-switch" role="group" aria-label="Pricing mode">
+          <button type="button" class="mode-btn is-active" data-mode="all">All</button>
+          <button type="button" class="mode-btn" data-mode="buy">Buy</button>
+          <button type="button" class="mode-btn" data-mode="rent">Rent</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero + Showcase Animation Video -->
+    <section class="hero" id="motion">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow">Curated Automotive Studio</p>
+          <h1>Quietly curated cars, to own or drive.</h1>
+          <p class="hero-lead">
+            A calm collection of inspected electric, touring, and sport vehicles.
+            Transparent purchase pricing and flexible daily rentals without dealership noise.
+          </p>
+
+          <div class="hero-cta-row">
+            <a href="#fleet" class="btn btn-primary">Explore the fleet</a>
+            <button type="button" class="btn btn-secondary" id="heroRentJump">View daily rentals</button>
+          </div>
+
+          <dl class="hero-stats">
+            <div>
+              <dt>Vehicles</dt>
+              <dd>6 Ready Today</dd>
+            </div>
+            <div>
+              <dt>Inspection</dt>
+              <dd>140-Point Verified</dd>
+            </div>
+            <div>
+              <dt>Handover</dt>
+              <dd>Same-Day Delivery</dd>
+            </div>
+          </dl>
+        </div>
+
+        <div class="hero-video-wrap reveal" data-delay="120">
+          <div class="video-frame">
+            <video
+              id="showcaseVideo"
+              src="assets/showcase.mp4"
+              poster="assets/images/car-taycan.jpg"
+              autoplay
+              muted
+              loop
+              playsinline
+              preload="auto"
+            ></video>
+
+            <div class="video-vignette" aria-hidden="true"></div>
+
+            <div class="video-overlay-bottom">
+              <div class="video-caption" id="videoCaption">
+                <span class="video-tag">Now Showing</span>
+                <strong id="videoCarName">Porsche Taycan 4S</strong>
+                <span id="videoCarMeta">$94,500 · $245 / day</span>
+              </div>
+
+              <button
+                type="button"
+                class="video-toggle"
+                id="videoToggle"
+                aria-label="Pause showcase video"
+              >
+                <span class="toggle-icon" id="toggleIcon">Pause</span>
+              </button>
+            </div>
+
+            <div class="video-progress-track" aria-hidden="true">
+              <div class="video-progress-bar" id="videoProgress"></div>
+            </div>
+          </div>
+          <p class="video-note">18-second studio motion reel · Six vehicles in natural daylight</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fleet Section -->
+    <section class="fleet-section" id="fleet">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow">Collection</p>
+            <h2>Available vehicles</h2>
+          </div>
+
+          <div class="fleet-controls">
+            <div class="filter-pills" role="group" aria-label="Filter by body style">
+              <button type="button" class="pill is-active" data-category="all">All</button>
+              <button type="button" class="pill" data-category="electric">Electric</button>
+              <button type="button" class="pill" data-category="suv">SUV</button>
+              <button type="button" class="pill" data-category="sports">Sports</button>
+              <button type="button" class="pill" data-category="sedan">Sedan</button>
+            </div>
+
+            <label class="sort-label">
+              <span class="sr-only">Sort vehicles</span>
+              <select id="sortSelect" class="sort-select">
+                <option value="featured">Featured order</option>
+                <option value="price-asc">Price: Low to high</option>
+                <option value="price-desc">Price: High to low</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div class="fleet-grid" id="fleetGrid"></div>
+      </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process-section" id="process">
+      <div class="container">
+        <div class="process-head reveal">
+          <p class="eyebrow">How it works</p>
+          <h2>Unrushed from selection to handover.</h2>
+        </div>
+
+        <div class="process-grid">
+          <article class="process-card reveal">
+            <span class="step-num">01</span>
+            <h3>Choose Buy or Rent</h3>
+            <p>
+              Every vehicle in our studio can be acquired outright or reserved by the day.
+              Compare transparent totals with zero hidden fees.
+            </p>
+          </article>
+
+          <article class="process-card reveal" data-delay="90">
+            <span class="step-num">02</span>
+            <h3>Review Full Provenance</h3>
+            <p>
+              Inspect verified mileage, battery health, service records, and powertrain metrics
+              before committing to a reservation.
+            </p>
+          </article>
+
+          <article class="process-card reveal" data-delay="180">
+            <span class="step-num">03</span>
+            <h3>Studio or Doorstep Handover</h3>
+            <p>
+              Collect your keys at our calm architectural lounge or schedule quiet concierge
+              delivery directly to your residence.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark"></span>
+        <span>Sora Auto · Curated Sales &amp; Rentals</span>
+      </div>
+      <div class="footer-meta">
+        <span>Mon–Sat · 09:00 – 19:00</span>
+        <a href="mailto:concierge@sora-auto.example">concierge@sora-auto.example</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Detail & Booking Modal -->
+  <div class="modal-backdrop" id="carModal" aria-hidden="true">
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalCarTitle">
+      <button type="button" class="modal-close" id="modalClose" aria-label="Close details">
+        ✕
+      </button>
+
+      <div class="modal-content">
+        <div class="modal-media">
+          <div class="modal-img-wrap">
+            <img id="modalCarImg" src="" alt="" />
+          </div>
+
+          <div class="specs-grid" id="modalSpecs"></div>
+        </div>
+
+        <div class="modal-body">
+          <p class="eyebrow" id="modalCarYearCat"></p>
+          <h2 id="modalCarTitle"></h2>
+          <p class="modal-desc" id="modalCarDesc"></p>
+
+          <div class="modal-tabs" role="tablist">
+            <button
+              type="button"
+              class="tab-btn is-active"
+              role="tab"
+              aria-selected="true"
+              data-tab="rent"
+            >
+              Rent by day
+            </button>
+            <button
+              type="button"
+              class="tab-btn"
+              role="tab"
+              aria-selected="false"
+              data-tab="buy"
+            >
+              Purchase
+            </button>
+          </div>
+
+          <!-- Rent Panel -->
+          <form class="booking-panel" id="rentForm">
+            <div class="price-banner">
+              <span>Daily rate</span>
+              <strong id="modalRentRate"></strong>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Pickup date</span>
+                <input type="date" id="rentStart" required />
+              </label>
+              <label class="field">
+                <span>Return date</span>
+                <input type="date" id="rentEnd" required />
+              </label>
+            </div>
+
+            <label class="field">
+              <span>Handover option</span>
+              <select id="rentHandover">
+                <option value="0">Studio pickup — Complimentary</option>
+                <option value="45">Doorstep concierge delivery — $45</option>
+              </select>
+            </label>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Full name</span>
+                <input type="text" id="rentName" placeholder="Alex Mercer" required />
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input type="email" id="rentEmail" placeholder="alex@example.com" required />
+              </label>
+            </div>
+
+            <div class="summary-line">
+              <span id="rentSummaryLabel">3 days total</span>
+              <strong id="rentTotalPrice"></strong>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Reserve rental</button>
+          </form>
+
+          <!-- Buy Panel -->
+          <form class="booking-panel is-hidden" id="buyForm">
+            <div class="price-banner">
+              <span>Direct purchase price</span>
+              <strong id="modalBuyPrice"></strong>
+            </div>
+
+            <label class="field">
+              <div class="range-header">
+                <span>Down payment estimate</span>
+                <span id="downPaymentValue"></span>
+              </div>
+              <input type="range" id="downPaymentSlider" min="10" max="50" step="5" value="20" />
+            </label>
+
+            <div class="summary-line">
+              <span>Est. 60-mo financing (4.9% APR)</span>
+              <strong id="monthlyEstimate"></strong>
+            </div>
+
+            <div class="field-row">
+              <label class="field">
+                <span>Full name</span>
+                <input type="text" id="buyName" placeholder="Alex Mercer" required />
+              </label>
+              <label class="field">
+                <span>Email</span>
+                <input type="email" id="buyEmail" placeholder="alex@example.com" required />
+              </label>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-full">Request purchase hold</button>
+          </form>
+
+          <!-- Confirmation State -->
+          <div class="booking-confirmation is-hidden" id="bookingConfirmation">
+            <div class="confirm-badge">Confirmed</div>
+            <h3 id="confirmHeading"></h3>
+            <p id="confirmDetails"></p>
+            <button type="button" class="btn btn-secondary" id="confirmDone">Done</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
